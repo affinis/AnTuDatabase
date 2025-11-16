@@ -109,9 +109,24 @@ saveRDS(all.result.blast,"/tmpdata/LyuLin/analysis/AnTuDatabase/blast.summarise.
 
 # 'no rank' is very problematic we need to construct a table for those taxid from 'no rank' to a known taxa level taxid
 
-
-
-
+# 2025.11.11
 # cat1A data, blast results
-table_test<-readBlastResult(char.path='/tmpdata/LyuLin/analysis/AnTuDatabase/blastResults/Taxid_102793_KU971615.1_1_10000.bwa.read1.tsv',
-                            char.raw.fasta.path = '/tmpdata2/郑州安图生物-mNGS/batch1@cat1AB/cat1A/FASTA/Taxid_102793_KU971615.1_1_10000.bwa.read1.fasta')
+testResults<-readAllBlastResult(char.blast.out.dir ='/tmpdata/LyuLin/analysis/AnTuDatabase/blastResults/',
+                                 char.fasta.dir = '/tmpdata2/郑州安图生物-mNGS/batch1@cat1AB/cat1A/FASTA/',"Taxid_2697049")
+plotSummarise(testResults$summarise,"BLAST\nTaxid_2697049\nSARS-COV-2")
+testResults<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results2/",char.pattern = "2697049_2901879_10_100.fq")
+plotSummarise(testResults$summarise,"Kraken2\nTaxid_2697049\nSARS-COV-2")
+classification(1396,db="ncbi")
+plotSummarise(testResults$summarise,"Taxid_102793\nInfluenza A virus\nserotype H5N1")
+plotSummarise(testResults$summarise,"Taxid_10515\nHuman adenovirus 2")
+plotSummarise(testResults$summarise,"Taxid_10519\nHuman adenovirus 7")
+plotSummarise(testResults$summarise,"Taxid_2098\nMetamycoplasma hominis")
+plotSummarise(testResults$summarise,"Taxid_2104\nMycoplasmoides pneumoniae")
+plotSummarise(testResults$summarise,"Taxid_45659\nHuman adenovirus B3")
+plotSummarise(testResults$summarise,"Taxid_2697049\nSARS-COV-2")
+plotSummarise(testResults$summarise,"Taxid_936053\nRhizopus delemar")
+
+testResults2<-readBlastResult(char.path = '/tmpdata/LyuLin/analysis/AnTuDatabase/blastResults/Taxid_102793_KU971615.1_1_10000.bwa.read1.tsv',
+                char.raw.fasta.path = '/tmpdata2/郑州安图生物-mNGS/batch1@cat1AB/cat1A/FASTA/Taxid_102793_KU971615.1_1_10000.bwa.read1.fasta')
+
+summariseResult(testResults,char.method = "kraken",int.groundTruthTaxid = 2697049)
