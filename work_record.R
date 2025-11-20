@@ -114,7 +114,8 @@ saveRDS(all.result.blast,"/tmpdata/LyuLin/analysis/AnTuDatabase/blast.summarise.
 testResults<-readAllBlastResult(char.blast.out.dir ='/tmpdata/LyuLin/analysis/AnTuDatabase/blastResults/',
                                  char.fasta.dir = '/tmpdata2/郑州安图生物-mNGS/batch1@cat1AB/cat1A/FASTA/',"Taxid_2697049")
 plotSummarise(testResults$summarise,"BLAST\nTaxid_2697049\nSARS-COV-2")
-testResults<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results2/",char.pattern = "2697049_2901879_10_100.fq")
+testResults<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results2/",
+                                 char.pattern = "2697049_2901879_10_100.fq")
 plotSummarise(testResults$summarise,"Kraken2\nTaxid_2697049\nSARS-COV-2")
 classification(1396,db="ncbi")
 plotSummarise(testResults$summarise,"Taxid_102793\nInfluenza A virus\nserotype H5N1")
@@ -130,3 +131,50 @@ testResults2<-readBlastResult(char.path = '/tmpdata/LyuLin/analysis/AnTuDatabase
                 char.raw.fasta.path = '/tmpdata2/郑州安图生物-mNGS/batch1@cat1AB/cat1A/FASTA/Taxid_102793_KU971615.1_1_10000.bwa.read1.fasta')
 
 summariseResult(testResults,char.method = "kraken",int.groundTruthTaxid = 2697049)
+
+
+# 2025.11.20
+# Streptococcus pneumoniae: 1313
+testResults1313<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results/",
+                                 char.pattern = "Taxid_1313")
+plotSummarise(testResults1313$summarise,"Kraken2\nTaxid_1313\nStreptococcus pneumoniae")
+testResults1313b<-readAllBlastResult(char.blast.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/blastResults/",
+                                     char.fasta.dir = "/tmpdata2/郑州安图生物-mNGS/batch1@cat1AB/cat1A/FASTA/",
+                                     char.pattern = "Taxid_1313")
+plotSummarise(testResults1313b$summarise,"Blast\nTaxid_1313\nStreptococcus pneumoniae")
+
+
+testResults1314<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results/",
+                                 char.pattern = "Taxid_1314")
+plotSummarise(testResults1314$summarise,"Taxid_1314\nStreptococcus pyogenes")
+
+testResults5476<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results/",
+                                     char.pattern = "Taxid_5476")
+plotSummarise(testResults5476$summarise,"Taxid_5476\nCandida albicans")
+testResults5476$raw[,c("adj.rank","adj.taxid")] %>% table() %>% as.data.frame() %>% arrange(Freq) %>% tail()
+
+testResults5061<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results/",
+                                     char.pattern = "Taxid_5061")
+plotSummarise(testResults5061$summarise,"Taxid_5061\nAspergillus niger")
+testResults5061$raw[,c("adj.rank","adj.taxid")] %>% table() %>% as.data.frame() %>% arrange(Freq) %>% tail()
+classification(1069201,db="ncbi")
+
+testResults5059<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results/",
+                                     char.pattern = "Taxid_5059")
+plotSummarise(testResults5059$summarise,"Taxid_5059\nAspergillus flavus")
+testResults5059$raw[,c("adj.rank","adj.taxid")] %>% table() %>% as.data.frame() %>% arrange(Freq) %>% tail()
+classification(5062,db="ncbi")
+
+testResults615<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results/",
+                                     char.pattern = "Taxid_615")
+plotSummarise(testResults615$summarise,"Taxid_615\nSerratia marcescens")
+testResults615$raw[,c("adj.rank","adj.taxid")] %>% table() %>% as.data.frame() %>% arrange(Freq) %>% tail()
+
+
+testResults727<-readAllKrakenResult(char.out.dir ="/tmpdata/LyuLin/analysis/AnTuDatabase/kraken2results/",
+                                     char.pattern = "Taxid_727")
+plotSummarise(testResults727$summarise,"Taxid_727\nHaemophilus influenzae")
+testResults727$raw[,c("adj.rank","adj.taxid")] %>% table() %>% as.data.frame() %>% arrange(Freq) %>% tail()
+classification(5062,db="ncbi")
+
+# cat1B data

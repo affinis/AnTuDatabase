@@ -13,6 +13,7 @@ DB_INFO='/tmpdata/LyuLin/analysis/AnTuDatabase/checkdb.tsv'
 DB_INFO<-read.delim(DB_INFO,header = F,col.names = c("file","in.blast.db","in.kraken.db"))
 DB_INFO$seqid<-DB_INFO$file %>% getField(.,"_",c(3,4)) %>% gsub("_1","",.)
 DB_INFO$file<-NULL
+
 # block1
 ## a block of code creating taxid -> taxrank mappings
 # block1 start
@@ -370,7 +371,7 @@ readAllBlastResult<-function(char.blast.out.dir,char.fasta.dir,char.pattern=NULL
 # downstream:
 # caller: null
 # dependency: readKraken2Result, getField
-readAllKrakenResult<-function(char.out.dir,char.pattern=NULL){
+readAllKrakenResult<-function(char.out.dir,char.pattern=NULL,mixture.mode=F){
   files=list.files(char.out.dir)
   if(!is.null(char.pattern)){
     files=grep(char.pattern,files,value = T)
@@ -429,7 +430,7 @@ plotSummarise<-function(df.summarise,title=NULL){
   plotdata=gather(df.summarise,key="feature",value="value",-c("seqid","in.db"))
   plotdata$in.db=factor(plotdata$in.db)
   ggplot(plotdata)+geom_boxplot(aes(x=feature,y=value,fill=in.db))+xlab("")+ggtitle(title)+
-    geom_hline(yintercept=0.9,linetype="dashed",color="red")+
+    geom_hline(yintercept=0.9,linetype="dashed",color="red")+ylim(c(0,1))+
     scale_x_discrete(limits=c("proportion.classified","proportion.genusLevel","proportion.speciesLevel","sensitivity","accuracy"))+
     theme_classic(base_size = 13)+theme(axis.text.x = element_text(angle=60,hjust=1),
                                         plot.title=element_text(hjust=0.5,size=13),
